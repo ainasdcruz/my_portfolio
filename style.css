@@ -110,7 +110,13 @@ nav.navbar {
   object-fit: cover;
   border: 2.5px solid var(--primary-color, #3498db);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  display:inline-block;
 }
+
+.hero-img:hover {
+  animation: rotateIn 1s;
+}
+
 
 .highlight {
   color: var(--accent-color);
@@ -161,6 +167,7 @@ h2 {
 .skill-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  background-color: #ccecff;
 }
 
 .skill-card img {
@@ -184,47 +191,150 @@ h2 {
 }
 
 .project-card {
-  background-color: var(--card-bg);
-  border-radius: 1rem;
+  position: relative;
   overflow: hidden;
+  border-radius: 1rem;
   box-shadow: var(--card-shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
-}
-
-.project-card .card-img-top {
-  height: 180px;
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 250px;
   object-fit: cover;
-  border-bottom: 1px solid #ddd;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-card .card-body {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .card-title {
+  opacity: 0;
+}
+
+.project-card:hover .card-body {
+  opacity: 1;
 }
 
 .project-card .card-title {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  color: white;
   font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-color);
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  transition: opacity 0.4s ease;
 }
 
 .project-card .card-text {
   font-size: 0.95rem;
-  color: #555;
+  margin-bottom: 1rem;
+  color: #ddd;
 }
 
 .project-card .btn {
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
 }
 
 .project-card .btn:hover {
-  background-color: var(--accent-color);
-  color: #fff;
-  border-color: var(--accent-color);
+  background-color: #2594d4;
 }
+
+.certificate-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: none;
+}
+
+.certificate-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.certificate-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Title over image by default */
+.certificate-card .card-title {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  transition: opacity 0.4s ease;
+}
+
+/* Card body as overlay */
+.certificate-card .card-body {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  opacity: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+
+.certificate-card:hover .card-body {
+  opacity: 1;
+}
+
+.certificate-card:hover .card-title {
+  opacity: 0;
+}
+
+.certificate-card .card-text {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #ddd;
+}
+
+.certificate-card .btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+}
+
+.certificate-card .btn:hover {
+  background-color: #2594d4;
+}
+
+
 
 #theme-toggle {
   background: none;
