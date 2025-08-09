@@ -190,6 +190,10 @@ h2 {
   margin-top: 0.4rem;
 }
 
+body.dark-mode .skill-card:hover span{
+  color: #0a1e29;
+}
+
 .project-card {
   position: relative;
   overflow: hidden;
@@ -286,7 +290,7 @@ h2 {
   bottom: 15px;
   left: 15px;
   right: 15px;
-  color: white;
+  color: midnightblue;
   font-size: 1.1rem;
   font-weight: bold;
   z-index: 2;
@@ -503,5 +507,14 @@ body.dark-mode .contact-form .form-control {
 body.dark-mode .contact-form button {
   background-color: #2594d4;
   color: white;
+}
+
+footer {
+  background-color: #1f4e69; /* Light mode */
+  color: #fff;
+}
+
+body.dark-mode footer {
+  background-color: #0a1e29; /* Dark mode */
 }
 
